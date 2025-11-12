@@ -2,6 +2,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Scanner;
 
 
@@ -40,6 +41,34 @@ public class App {
 
         System.out.println(arr[149].toString());
 
+        Iris[] train = new Iris[75];
+        Iris[] test = new Iris[75];
+
+        int train_index = 0;
+        int test_index = 0;
+        for(int i = 0; i < arr.length; i++)
+        {
+            if(i % 2 == 0)
+            {
+                train[train_index] = arr[i];
+                train_index++;
+            }
+            else
+            {
+                test[test_index] = arr[i];
+                test_index++;
+            }
+
+        }
+
+
+        int[] n_neighbors = new int[5];
+
+        
+
+
+
+        
 
 
 
