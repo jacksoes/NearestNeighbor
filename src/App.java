@@ -9,7 +9,68 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) throws Exception {
 
-          
+
+        //load in data
+
+        // 75 for train
+
+        // 75 for test
+
+        //function for Principle components optional
+
+        //for each test calculate elucidean distance between all train
+        // take k shortest distance to classify  
+        
+        Iris[] arr = read_data();
+
+        System.out.println(arr[149].toString());
+
+
+        Iris[] train = new Iris[75];
+        Iris[] test = new Iris[75];
+
+        Knn.testTrainSplit(arr, train, test);
+
+
+      
+
+
+
+        //System.out.println(Knn.calculateDistanceBetweenPoints(train[0].width, train[0].length, test[0].width, test[0].length));
+        
+
+        for(Iris data: test)
+        {
+            data.predict(train, 3);
+        }
+
+
+
+
+        int num = 0;
+        for(int i = 0; i < test.length; i ++)
+        {
+            if(test[i].irisType.equals(test[i].PredictedIris))
+                num++;
+        }
+
+        System.out.println(num);
+
+
+
+        
+
+
+
+    
+
+
+    }
+
+
+    public static Iris[] read_data(){
+
+
         Iris[] arr = new Iris[150];
         // Reading File
         int count = 0;
@@ -38,42 +99,7 @@ public class App {
             System.out.println("An error has occurred.");
             e.printStackTrace();
         }
-
-        System.out.println(arr[149].toString());
-
-        Iris[] train = new Iris[75];
-        Iris[] test = new Iris[75];
-
-        int train_index = 0;
-        int test_index = 0;
-        for(int i = 0; i < arr.length; i++)
-        {
-            if(i % 2 == 0)
-            {
-                train[train_index] = arr[i];
-                train_index++;
-            }
-            else
-            {
-                test[test_index] = arr[i];
-                test_index++;
-            }
-
-        }
-
-
-        int[] n_neighbors = new int[5];
-
-        
-
-
-
-        
-
-
-
-    
-
+        return arr;
 
     }
 }
